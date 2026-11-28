@@ -1,0 +1,24 @@
+# Gradle
+.gradle/
+build/
+
+# Java
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos locais e sensíveis
+.env
