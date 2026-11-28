@@ -20,6 +20,7 @@ O StockGuard tem como objetivo auxiliar no controle de estoque, registrando prod
 
 - Java
 - PostgreSQL
+- Gradle
 - Spring Boot (planejado)
 - Spring Data JPA (planejado)
 

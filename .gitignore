@@ -4,6 +4,13 @@ build/
 
 # Java
 *.class
+*.jar
+*.war
+*.ear
+
+# JVM crash logs
+hs_err_pid*
+replay_pid*
 
 # IntelliJ IDEA
 .idea/
@@ -16,9 +23,14 @@ out/
 # Logs
 *.log
 
-# Sistema operacional
+# Archives
+*.zip
+*.tar.gz
+*.rar
+
+# Environment files
+.env
+
+# Operating system
 .DS_Store
 Thumbs.db
-
-# Arquivos locais e sensíveis
-.env
