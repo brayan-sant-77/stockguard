@@ -1,0 +1,34 @@
+package br.com.stockguard.domain.model;
+
+import static com.google.common.base.Preconditions.checkArgument;
+import static com.google.common.base.Preconditions.checkNotNull;
+
+// Representa a classificação de um produto.
+public class Category {
+    private Long id;
+    private String name;
+    private String description;
+
+    public Category(String name, String description) {
+        this.name = checkNotNull(name, "Nome obrigatório");
+        checkArgument(!name.isBlank(), "O nome da categoria não pode ficar vazio");
+        this.description = description; // pode ser null, é opcional
+    }
+
+    // delega o construtor anterior
+    public Category(String name) {
+        this(name, null);
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+}
