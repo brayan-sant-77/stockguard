@@ -14,11 +14,10 @@ public class Product {
     private BigDecimal price;
     private int stockQuantity;
     private int minimumStock;
-
-    // TODO: acrescentar um atributo para category da classe Category posteriormente
+    private Category category;
 
     public Product(String name, String description, String code,
-                   BigDecimal price, int stockQuantity, int minimumStock) {
+                   BigDecimal price, int stockQuantity, int minimumStock, Category category) {
 
         this.name = checkNotNull(name, "Nome não pode ser nulo");
         checkArgument(!name.isBlank(), "Nome não pode ser vazio");
@@ -36,6 +35,8 @@ public class Product {
 
         checkArgument(minimumStock >= 0, "O estoque mínimo não pode ser negativo: %s", minimumStock);
         this.minimumStock = minimumStock;
+
+        this.category = checkNotNull(category, "A categoria do produto não pode ser nula");
     }
 
 
@@ -65,5 +66,9 @@ public class Product {
 
     public int getMinimumStock() {
         return minimumStock;
+    }
+
+    public Category getCategory() {
+        return category;
     }
 }
