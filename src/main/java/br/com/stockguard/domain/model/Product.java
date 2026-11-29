@@ -39,6 +39,19 @@ public class Product {
         this.category = checkNotNull(category, "A categoria do produto não pode ser nula");
     }
 
+    public void addStock(int quantity) {
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("A quantidade à ser adicionada não pode ser negativa ou igual à zero");
+        }
+        this.stockQuantity += quantity;
+    }
+
+    public void removeStock(int quantity){
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("A quantidade à ser removida não pode ser negativa ou igual à zero");
+        }
+        this.stockQuantity -= quantity;
+    }
 
     public Long getId() {
         return id;
