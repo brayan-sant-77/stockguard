@@ -40,16 +40,13 @@ public class Product {
     }
 
     public void addStock(int quantity) {
-        if (quantity <= 0) {
-            throw new IllegalArgumentException("A quantidade à ser adicionada não pode ser negativa ou igual à zero");
-        }
+        checkArgument(quantity > 0, "Não é possível adicionar uma quantidade negativa ou de valor zero!");
         this.stockQuantity += quantity;
     }
 
-    public void removeStock(int quantity){
-        if (quantity <= 0) {
-            throw new IllegalArgumentException("A quantidade à ser removida não pode ser negativa ou igual à zero");
-        }
+    public void removeStock(int quantity) {
+        checkArgument(quantity > 0, "Não é possível remover uma quantidade negativa ou de valor zero!");
+        checkArgument(quantity <= stockQuantity, "Estoque insuficiente. Disponível: %s, solicitado: %s", stockQuantity, quantity);
         this.stockQuantity -= quantity;
     }
 
