@@ -1,5 +1,7 @@
 package br.com.stockguard.domain.enums;
 
-public enum TypeOfMovement {
+import br.com.stockguard.domain.model.StockMovement;
+
+public enum TypeOfMovement{
     ENTRY, EXIT
 }
