@@ -3,187 +3,102 @@ package br.com.stockguard.domain.model;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
 
 class ProductTest {
+    private Category category() {
+        return new Category("Alimentos");
+    }
+
+    private Product product(int stockQuantity) {
+        return new Product("Arroz", "Arroz tipo 1", "ARZ001",
+                new BigDecimal("25.90"), stockQuantity, 20, category());
+    }
 
     @Test
-    void shouldCreateProductSuccessfully(){
-        Category category = new Category("Japão");
-        Product product = new Product(
-                "Arroz 5kg",
-                "Arroz tipo 1",
-                "ARZ001",
-                new BigDecimal("25.90"),
-                100,
-                20,
-                category);
+    void shouldCreateProductSuccessfully() {
+        Product product = product(100);
 
-        assertEquals("Arroz 5kg", product.getName());
+        assertNull(product.getId());
+        assertEquals("Arroz", product.getName());
         assertEquals("Arroz tipo 1", product.getDescription());
         assertEquals("ARZ001", product.getCode());
         assertEquals(new BigDecimal("25.90"), product.getPrice());
         assertEquals(100, product.getStockQuantity());
         assertEquals(20, product.getMinimumStock());
-        assertEquals(category, product.getCategory());
+        assertEquals(category().getName(), product.getCategory().getName());
     }
 
     @Test
-    void shouldThrowExceptionWhenProductNameIsNull() {
-        Category category = new Category("Alimentos");
+    void shouldAllowZeroValuesAndOptionalDescription() {
+        Product product = new Product("Arroz", null, "ARZ001",
+                BigDecimal.ZERO, 0, 0, category());
 
-        assertThrows(NullPointerException.class, () ->
-                new Product(
-                        null,
-                        "Arroz tipo 1",
-                        "ARZ001",
-                        new BigDecimal("25.90"),
-                        100,
-                        20,
-                        category
-                )
-        );
+        assertNull(product.getDescription());
+        assertEquals(BigDecimal.ZERO, product.getPrice());
+        assertEquals(0, product.getStockQuantity());
+        assertEquals(0, product.getMinimumStock());
     }
 
     @Test
-    void shouldThrowExceptionWhenProductNameIsEmpty() {
-        Category category = new Category("Alimentos");
-
-        assertThrows(IllegalArgumentException.class, () ->
-                new Product(
-                        "",
-                        "Arroz tipo 1",
-                        "ARZ001",
-                        new BigDecimal("25.90"),
-                        100,
-                        20,
-                        category
-                        )
-                );
-    }
-
-
-    @Test
-    void shouldThrowExceptionWhenProductCodeIsNull() {
-        Category category = new Category("Alimentos");
-
-        assertThrows(NullPointerException.class, () ->
-                new Product(
-                        "Arroz",
-                        "Arroz tipo 1",
-                        null,
-                        new BigDecimal("25.90"),
-                        100,
-                        20,
-                        category
-                )
-        );
+    void shouldRejectInvalidRequiredConstructorValues() {
+        assertThrows(NullPointerException.class,
+                () -> new Product(null, null, "ARZ001", BigDecimal.ONE, 10, 5, category()));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Product(" ", null, "ARZ001", BigDecimal.ONE, 10, 5, category()));
+        assertThrows(NullPointerException.class,
+                () -> new Product("Arroz", null, null, BigDecimal.ONE, 10, 5, category()));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Product("Arroz", null, " ", BigDecimal.ONE, 10, 5, category()));
+        assertThrows(NullPointerException.class,
+                () -> new Product("Arroz", null, "ARZ001", null, 10, 5, category()));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Product("Arroz", null, "ARZ001", new BigDecimal("-0.01"), 10, 5, category()));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Product("Arroz", null, "ARZ001", BigDecimal.ONE, -1, 5, category()));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Product("Arroz", null, "ARZ001", BigDecimal.ONE, 10, -1, category()));
+        assertThrows(NullPointerException.class,
+                () -> new Product("Arroz", null, "ARZ001", BigDecimal.ONE, 10, 5, null));
     }
 
     @Test
-    void shouldThrowExceptionWhenProductCodeIsEmpty() {
-        Category category = new Category("Alimentos");
+    void shouldAddStock() {
+        Product product = product(10);
 
-        assertThrows(IllegalArgumentException.class, () ->
-                new Product(
-                        "Arroz",
-                        "Arroz tipo 1",
-                        "",
-                        new BigDecimal("25.90"),
-                        100,
-                        20,
-                        category
-                )
-        );
-    }
+        product.addStock(50);
 
-    // 7
-    @Test
-    void shouldThrowExceptionWhenProductPriceIsNegative() {
-        Category category = new Category("Alimentos");
-
-        assertThrows(IllegalArgumentException.class, () ->
-                new Product(
-                        "Arroz",
-                        "Arroz tipo 1",
-                        "ARZ001",
-                        new BigDecimal("-10.00"),
-                        100,
-                        20,
-                        category
-                )
-        );
+        assertEquals(60, product.getStockQuantity());
     }
 
     @Test
-    void shouldThrowExceptionWhenProductPriceIsNull() {
-        Category category = new Category("Alimentos");
+    void shouldRejectNonPositiveAddStockQuantity() {
+        Product product = product(10);
 
-        assertThrows(NullPointerException.class, () ->
-                new Product(
-                        "Arroz",
-                        "Arroz tipo 1",
-                        "ARZ001",
-                        null,
-                        100,
-                        20,
-                        category
-                )
-        );
+        assertThrows(IllegalArgumentException.class, () -> product.addStock(0));
+        assertThrows(IllegalArgumentException.class, () -> product.addStock(-1));
+        assertEquals(10, product.getStockQuantity());
     }
 
-    // 8
     @Test
-    void shouldThrowExceptionWhenInitialStockIsNegative() {
-        Category category = new Category("Alimentos");
+    void shouldRemoveStock() {
+        Product product = product(10);
 
-        assertThrows(IllegalArgumentException.class, () ->
-                new Product(
-                        "Arroz",
-                        "Arroz tipo 1",
-                        "ARZ001",
-                        new BigDecimal("25.90"),
-                        -10,
-                        20,
-                        category
-                )
-        );
+        product.removeStock(10);
+
+        assertEquals(0, product.getStockQuantity());
     }
 
-    // 9
     @Test
-    void shouldThrowExceptionWhenMinimumStockIsNegative() {
-        Category category = new Category("Alimentos");
+    void shouldRejectNonPositiveOrInsufficientRemoveStockQuantity() {
+        Product product = product(10);
 
-        assertThrows(IllegalArgumentException.class, () ->
-                new Product(
-                        "Arroz",
-                        "Arroz tipo 1",
-                        "ARZ001",
-                        new BigDecimal("25.90"),
-                        100,
-                        -20,
-                        category
-                )
-        );
-    }
-
-    // 10
-    @Test
-    void shouldThrowExceptionWhenCategoryIsNull() {
-
-        assertThrows(NullPointerException.class, () ->
-                new Product(
-                        "Arroz",
-                        "Arroz tipo 1",
-                        "ARZ001",
-                        new BigDecimal("25.90"),
-                        10,
-                        20,
-                        null
-                )
-        );
+        assertThrows(IllegalArgumentException.class, () -> product.removeStock(0));
+        assertThrows(IllegalArgumentException.class, () -> product.removeStock(-1));
+        assertThrows(IllegalArgumentException.class, () -> product.removeStock(11));
+        assertEquals(10, product.getStockQuantity());
     }
 }
