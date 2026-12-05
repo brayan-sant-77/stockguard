@@ -1,5 +1,8 @@
 package br.com.stockguard.domain.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -9,7 +12,10 @@ public class Category {
     private String name;
     private String description;
 
-    public Category(String name, String description) {
+    @JsonCreator
+    public Category(@JsonProperty("name") String name,
+                    @JsonProperty("description") String description) {
+
         this.name = checkNotNull(name, "Nome obrigatório");
         checkArgument(!name.isBlank(), "O nome da categoria não pode ficar vazio");
         this.description = description; // pode ser null, é opcional

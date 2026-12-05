@@ -1,11 +1,14 @@
 package br.com.stockguard.domain.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.math.BigDecimal;
 
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
-// Representa um item comercializado ou armazenado.
+// Representa um produto e protege suas próprias regras e invariantes
 public class Product {
     private Long id;
     private String name;
@@ -16,8 +19,8 @@ public class Product {
     private int minimumStock;
     private Category category;
 
-    public Product(String name, String description, String code,
-                   BigDecimal price, int stockQuantity, int minimumStock, Category category) {
+    @JsonCreator
+    public Product( String name, String description, String code, BigDecimal price, int stockQuantity, int minimumStock, Category category) {
 
         this.name = checkNotNull(name, "Nome não pode ser nulo");
         checkArgument(!name.isBlank(), "Nome não pode ser vazio");

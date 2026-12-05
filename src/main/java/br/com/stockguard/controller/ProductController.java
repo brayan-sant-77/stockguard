@@ -1,32 +1,38 @@
 package br.com.stockguard.controller;
 
-import br.com.stockguard.domain.model.Category;
 import br.com.stockguard.domain.model.Product;
+import br.com.stockguard.dto.request.ProductRequest;
+import br.com.stockguard.service.ProductService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
 import java.util.List;
 
+//Recebe um JSON e o transforma em um ProductRequest
 @RestController
 @RequestMapping("/products")
 public class ProductController {
 
+    // injeção de dependência
+    private final ProductService productService;
+
+    // recebendo a injeção de dependência via construtor da classe
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
+
     @GetMapping
     public ResponseEntity<List<Product>> getAllProducts() {
-        List<Product> products = List.of(
-                new Product("Produto 1", "Descrição do Produto 1", "P001",
-                        new BigDecimal("10.00"), 100, 10, new Category("Categoria A")),
 
-                new Product("Produto 2", "Descrição do Produto 2", "P002",
-                        new BigDecimal("20.00"), 50, 5, new Category("Categoria B")),
-
-                new Product("Produto 3", "Descrição do Produto 3", "P003",
-                        new BigDecimal("30.00"), 200, 20, new Category("Categoria C"))
-        );
-
+        List<Product> products = productService.findAll();
         return ResponseEntity.ok(products);
+
+    }
+
+    @PostMapping
+    public ResponseEntity<ProductRequest> createProduct(@RequestBody ProductRequest request) {
+        ProductRequest registered = productService.registerProduct(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(registered);
     }
 }
