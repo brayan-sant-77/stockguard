@@ -1,9 +1,9 @@
 package br.com.stockguard.domain.model;
 
-import static com.google.common.base.Preconditions.checkNotNull;
-import static com.google.common.base.Preconditions.checkArgument;
-
 import java.math.BigDecimal;
+
+import static com.google.common.base.Preconditions.checkArgument;
+import static com.google.common.base.Preconditions.checkNotNull;
 
 // Representa um item comercializado ou armazenado.
 public class Product {
